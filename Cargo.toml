@@ -1,0 +1,23 @@
+[package]
+name = "esp32-project"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+esp-idf-svc = { version = "0.50", default-features = false, features = ["alloc"] }
+esp-idf-hal = "0.45"
+esp-idf-sys = { version = "0.36" }
+embedded-svc = "0.28"
+log = "0.4"
+anyhow = "1"
+
+[build-dependencies]
+embuild = { version = "0.32", features = ["espidf"] }
